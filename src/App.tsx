@@ -1,3 +1,4 @@
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   Wind,
@@ -11,7 +12,11 @@ import {
   Brain,
   Crosshair,
   ArrowRight,
-  TrendingDown
+  TrendingDown,
+  VideoIcon,
+  Calendar,
+  Clock,
+  CheckCircle2
 } from 'lucide-react';
 
 const strategies = [
@@ -67,7 +72,7 @@ const strategies = [
   },
 ];
 
-export default function App() {
+function LandingPage() {
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-zinc-300 font-sans selection:bg-emerald-500/30">
       
@@ -159,15 +164,13 @@ export default function App() {
             <p className="text-lg text-zinc-400 mb-8 max-w-xl mx-auto">
               If you would like to learn more about these strategies, register for our upcoming group training call.
             </p>
-            <a 
-              href="https://go.alekstradingpsycologoy.com" 
-              target="_blank" 
-              rel="noopener noreferrer"
+            <Link 
+              to="/register"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold rounded-full transition-colors w-full sm:w-auto"
             >
               Register for Training
               <ArrowRight className="w-5 h-5" />
-            </a>
+            </Link>
             
             <div className="mt-8 pt-8 border-t border-zinc-800 text-zinc-500 font-display">
               <p>— Alek</p>
@@ -177,5 +180,95 @@ export default function App() {
       </section>
       
     </div>
+  );
+}
+
+function RegistrationPage() {
+  return (
+    <div className="min-h-screen bg-[#0A0A0A] text-zinc-300 font-sans selection:bg-emerald-500/30 flex flex-col pt-12 pb-24 px-6 lg:px-8">
+      {/* Background Glow */}
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-[400px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none" />
+      
+      <div className="max-w-xl w-full mx-auto relative z-10">
+        <Link to="/" className="inline-flex items-center text-zinc-400 hover:text-emerald-400 transition-colors mb-12">
+          &larr; Back to Home
+        </Link>
+        
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="p-8 sm:p-10 bg-zinc-900/80 backdrop-blur-xl border border-zinc-800 rounded-3xl"
+        >
+          <div className="w-16 h-16 rounded-2xl bg-zinc-800/50 flex items-center justify-center mb-8 border border-zinc-700/50">
+            <VideoIcon className="w-8 h-8 text-emerald-400" />
+          </div>
+          
+          <h1 className="text-3xl sm:text-4xl font-display font-medium text-white mb-4">
+            Live Group Training
+          </h1>
+          <p className="text-zinc-400 mb-8 leading-relaxed">
+            Join Alek for an exclusive live session where we dive deep into the 10 ways to overcome the trading boogieman and master your psychology.
+          </p>
+          
+          <div className="space-y-4 mb-10">
+            <div className="flex items-center gap-4 text-zinc-300 p-4 rounded-xl bg-zinc-800/30">
+              <Calendar className="w-5 h-5 text-emerald-400" />
+              <span>Upcoming Thursday</span>
+            </div>
+            <div className="flex items-center gap-4 text-zinc-300 p-4 rounded-xl bg-zinc-800/30">
+              <Clock className="w-5 h-5 text-emerald-400" />
+              <span>4:00 PM EST via Zoom</span>
+            </div>
+          </div>
+          
+          <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); window.open('https://go.alekstradingpsycologoy.com', '_blank'); }}>
+            <div>
+              <label htmlFor="name" className="block text-sm font-medium text-zinc-400 mb-2">First Name</label>
+              <input 
+                type="text" 
+                id="name" 
+                required
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
+                placeholder="John"
+              />
+            </div>
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-zinc-400 mb-2">Email Address</label>
+              <input 
+                type="email" 
+                id="email" 
+                required
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
+                placeholder="john@example.com"
+              />
+            </div>
+            
+            <button 
+              type="submit"
+              className="w-full py-4 mt-4 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold rounded-xl transition-colors flex justify-center items-center gap-2 group"
+            >
+              Secure My Spot
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+            <p className="text-xs text-center text-zinc-500 mt-4">
+              By registering, you agree to receive training updates. We respect your inbox.
+            </p>
+          </form>
+          
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/register" element={<RegistrationPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
